@@ -1,0 +1,267 @@
+/* ===================================================== */
+/* LOCALIZAÇÃO */
+/* ===================================================== */
+
+/* Endereço e horário já são o texto real (vieram prontos na referência).
+   Descrição, fotos da sala e mapa continuam placeholder até o conteúdo
+   final chegar. */
+
+.location {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-bg);
+    padding-block: var(--space-8);
+}
+
+/* Onda de transição para o Contato — vale raso à esquerda de propósito
+   (orientação espelhada), pra não cobrir o squiggle que sangra pelo
+   canto inferior esquerdo desta seção (mesma lição já aplicada nas
+   ondas de Especialidades e Sinais). */
+
+.location-wave {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    z-index: 1;
+    line-height: 0;
+    pointer-events: none;
+}
+
+.location-wave svg {
+    display: block;
+    overflow: visible;
+    width: 100%;
+    height: 48px;
+}
+
+.location-wave-path {
+    fill: var(--color-bg-alt);
+    filter: drop-shadow(0 -4px 6px rgba(58, 58, 58, 0.06));
+}
+
+/* Camada de decoração — linha ondulada bicolor no canto inferior
+   esquerdo, mesma técnica do squiggle das Especialidades. Diferente
+   daquela, aqui fica visível já no mobile (a referência mostra a linha
+   cortando o rodapé também no recorte de telefone). */
+
+.location-decorations {
+    position: absolute;
+    left: -20px;
+    bottom: -10px;
+    z-index: 0;
+    width: 160px;
+    pointer-events: none;
+}
+
+.location-decoration-squiggle-olive {
+    color: var(--color-secondary);
+}
+
+.location-decoration-squiggle-orange {
+    color: var(--color-primary);
+}
+
+/* Grid — mesmo princípio do .about-container: o conteúdo não é só
+   "coluna A depois coluna B", precisa recombinar (header e info ficam
+   juntos numa coluna, cta some pro rodapé da outra) então usa
+   grid-template-areas em vez de flex/order. */
+
+.location-container {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-areas:
+        "header"
+        "visual"
+        "info"
+        "cta";
+    gap: var(--space-6);
+}
+
+.location-header {
+    grid-area: header;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.location-label {
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-secondary);
+}
+
+.location-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--color-text);
+}
+
+.location-divider {
+    width: 64px;
+    height: 3px;
+    background-color: var(--color-secondary);
+    border-radius: var(--radius-full);
+}
+
+.location-description {
+    font-family: var(--font-body);
+    max-width: 26rem;
+    color: var(--color-text-light);
+}
+
+/* Visual — 2 fotos lado a lado + mapa abaixo. Mapa ainda é placeholder
+   (ver comentário no HTML). */
+
+.location-visual {
+    grid-area: visual;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.location-photos {
+    display: flex;
+    gap: var(--space-4);
+}
+
+/* Fotos reais são retrato (720×1280) — aspect-ratio 3/4 encaixa melhor
+   que a proporção de paisagem usada no placeholder original, sem
+   recortar tanto a imagem. object-fit: cover no <img> evita distorção. */
+
+.location-photo {
+    flex: 1;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.location-photo-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.location-map {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+/* overflow: hidden no wrapper arredonda o iframe — ele mesmo não
+   respeita border-radius do elemento pai em todos os navegadores. */
+
+.location-map iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Cartões de info — endereço e horário, mesmo padrão de card com ícone
+   circular já usado em .about-card. */
+
+/* Margem negativa aproxima só os cards do texto acima, sem mexer no
+   gap geral do grid (que também espaça visual/cta) */
+
+.location-info {
+    grid-area: info;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-top: calc(-1 * var(--space-4));
+}
+
+.location-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    background-color: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.location-info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-decoration-blob);
+    color: var(--color-text);
+}
+
+.location-info-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.location-info-title {
+    font-family: var(--font-base);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.location-info-detail {
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    color: var(--color-text-light);
+}
+
+.location-cta {
+    grid-area: cta;
+}
+
+@media (min-width: 992px) {
+    .location {
+        padding-block: var(--space-9);
+    }
+
+    .location-wave svg {
+        height: 90px;
+    }
+
+    .location-decorations {
+        left: -30px;
+        bottom: -15px;
+        width: 220px;
+    }
+
+    .location-container {
+        grid-template-columns: minmax(0, 460px) 1fr;
+        grid-template-areas:
+            "header visual"
+            "info   visual"
+            ".      cta";
+        gap: var(--space-8);
+    }
+
+    .location-cta {
+        justify-self: end;
+    }
+}
+
+@media (min-width: 1200px) {
+    .location-wave svg {
+        height: 120px;
+    }
+
+    .location-decorations {
+        left: -40px;
+        bottom: -20px;
+        width: 260px;
+    }
+}

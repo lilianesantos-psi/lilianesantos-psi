@@ -1,0 +1,254 @@
+/* ===================================================== */
+/* ESPECIALIDADES */
+/* ===================================================== */
+
+.specialties {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-bg);
+    padding-block: var(--space-8);
+}
+
+/* Onda de transição para a seção Sobre — preenchida com a cor de fundo
+   dela, mesmo princípio do hero-wave. Orientação espelhada (crista à
+   direita) para não cobrir o squiggle decorativo no canto inferior
+   esquerdo desta seção. */
+
+.specialties-wave {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    z-index: 1;
+    line-height: 0;
+    pointer-events: none;
+}
+
+.specialties-wave svg {
+    display: block;
+    overflow: visible;
+    width: 100%;
+    height: 48px;
+}
+
+.specialties-wave-path {
+    fill: var(--color-bg-alt);
+    filter: drop-shadow(0 -4px 6px rgba(58, 58, 58, 0.06));
+}
+
+/* Camada de decoração — separada do conteúdo, não interativa.
+   Escondida no mobile por design (respiro só sobra no desktop). */
+
+.specialties-decorations {
+    display: none;
+}
+
+.specialties-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+}
+
+/* Cabeçalho da seção — label, título, divisor, descrição */
+
+.specialties-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    text-align: center;
+}
+
+.specialties-label {
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-secondary);
+}
+
+.specialties-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--color-text);
+}
+
+.specialties-divider {
+    width: 64px;
+    height: 3px;
+    background-color: var(--color-secondary);
+    border-radius: var(--radius-full);
+    margin-inline: auto;
+}
+
+.specialties-description {
+    font-family: var(--font-body);
+    max-width: 26rem;
+    color: var(--color-text-light);
+}
+
+/* Lista de especialidades — 4 itens do mesmo tipo, alternância feita em CSS */
+
+.specialties-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.specialty-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+.specialty-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    text-align: center;
+}
+
+.specialty-number {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--color-secondary);
+}
+
+.specialty-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 3.5vw, 1.75rem);
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--color-text);
+}
+
+.specialty-description {
+    font-family: var(--font-body);
+    max-width: 30rem;
+    color: var(--color-text-light);
+}
+
+/* Coluna visual — vem primeiro no mobile (order), texto permanece
+   primeiro na ordem semântica do HTML */
+
+.specialty-visual {
+    display: flex;
+    justify-content: center;
+    order: -1;
+}
+
+/* v1.png a v4.png já vêm com o blob orgânico, contorno e folha decorativa
+   embutidos (fundo transparente) — igual ao placeholder do Hero. Não
+   aplicar nenhum recorte/borda extra por cima deles, senão corta pedaços
+   da própria imagem. .photo-wrapper/.photo herdam position/width/max-width
+   de hero.css (regras globais, reaproveitadas entre os componentes). */
+
+@media (min-width: 992px) {
+    .specialties {
+        padding-block: var(--space-9);
+    }
+
+    .specialties-wave svg {
+        height: 90px;
+    }
+
+    /* Decoração reintroduzida apenas a partir do desktop, em camadas
+       independentes: cluster de folhas (topo) → linha ondulada (base) */
+    .specialties-decorations {
+        display: block;
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    /* Deslocada para baixo do topo — a onda do Hero já ocupa a borda
+       superior; a flor fica logo abaixo dela, sem competir no mesmo
+       canto que o cluster (árvore + girafa) do Hero. */
+    .specialties-decoration-branch {
+        position: absolute;
+        top: 60px;
+        right: -10px;
+        width: 140px;
+        opacity: 0.85;
+    }
+
+    .specialties-decoration-squiggle {
+        position: absolute;
+        bottom: -10px;
+        left: -30px;
+        width: 220px;
+    }
+
+    .specialties-decoration-squiggle-olive {
+        color: var(--color-secondary);
+    }
+
+    .specialties-decoration-squiggle-orange {
+        color: var(--color-primary);
+    }
+
+    .specialties-header {
+        align-items: flex-start;
+        max-width: 38rem;
+        gap: var(--space-5);
+        text-align: left;
+    }
+
+    .specialties-divider {
+        margin-inline: 0;
+    }
+
+    .specialties-list {
+        gap: var(--space-7);
+    }
+
+    .specialty-item {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--space-8);
+    }
+
+    .specialty-item:nth-child(even) {
+        flex-direction: row-reverse;
+    }
+
+    .specialty-content {
+        flex: 1;
+        align-items: flex-start;
+        gap: var(--space-4);
+        text-align: left;
+    }
+
+    .specialty-visual {
+        order: 0;
+        flex: 0 1 420px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .specialties-wave svg {
+        height: 120px;
+    }
+
+    .specialties-decoration-branch {
+        top: 80px;
+        width: 170px;
+    }
+
+    .specialties-decoration-squiggle {
+        width: 260px;
+    }
+
+    .specialty-visual {
+        flex-basis: 460px;
+    }
+}

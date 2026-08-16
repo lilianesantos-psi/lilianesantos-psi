@@ -1,0 +1,282 @@
+/* ===================================================== */
+/* SOBRE */
+/* ===================================================== */
+
+.about {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-bg-alt);
+    padding-block: var(--space-8);
+}
+
+/* Onda de transição para a seção de Perguntas Frequentes — mesmo
+   princípio do hero-wave, preenchida com a cor de fundo dela. */
+
+.about-wave {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    z-index: 1;
+    line-height: 0;
+    pointer-events: none;
+}
+
+.about-wave svg {
+    display: block;
+    overflow: visible;
+    width: 100%;
+    height: 48px;
+}
+
+.about-wave-path {
+    fill: var(--color-bg);
+    filter: drop-shadow(0 -4px 6px rgba(58, 58, 58, 0.06));
+}
+
+/* Camada de decoração — separada do conteúdo, não interativa.
+   Escondida no mobile por design (respiro só sobra no desktop). */
+
+.about-decorations {
+    display: none;
+}
+
+/* Ordem mobile: cabeçalho (label/título/divisor) → retrato → corpo
+   (texto + cards). No desktop, o retrato passa a ocupar uma coluna
+   própria à esquerda, alinhada ao centro das duas linhas da direita —
+   por isso grid (não flex): são 3 blocos que precisam se recombinar
+   em 2 colunas, não apenas trocar de ordem dentro de 1 eixo. */
+
+.about-container {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-areas:
+        "header"
+        "visual"
+        "body";
+    gap: var(--space-6);
+}
+
+.about-visual {
+    grid-area: visual;
+    display: flex;
+    justify-content: center;
+}
+
+.about-visual .photo-wrapper {
+    max-width: 300px;
+}
+
+.about-header {
+    grid-area: header;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    text-align: center;
+}
+
+.about-label {
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-secondary);
+}
+
+.about-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--color-text);
+}
+
+.about-divider {
+    width: 64px;
+    height: 3px;
+    background-color: var(--color-secondary);
+    border-radius: var(--radius-full);
+    margin-inline: auto;
+}
+
+.about-body {
+    grid-area: body;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-6);
+    text-align: center;
+}
+
+.about-description {
+    font-family: var(--font-body);
+    max-width: 34rem;
+    color: var(--color-text-light);
+}
+
+.about-description strong {
+    color: var(--color-text);
+    font-weight: 700;
+}
+
+/* Cards — empilhados no mobile, linha de 3 no desktop */
+
+.about-cards {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 22rem;
+    gap: var(--space-4);
+}
+
+.about-card-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    text-align: center;
+    width: 100%;
+    height: 100%;
+    padding: var(--space-5) var(--space-4);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.about-card-link:hover,
+.about-card-link:active {
+    transform: scale(1.04);
+    box-shadow: var(--shadow-md);
+}
+
+.about-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-bg-alt);
+    color: var(--color-secondary);
+}
+
+.about-card-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.about-card-label {
+    font-family: var(--font-base);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+@media (min-width: 992px) {
+    .about {
+        padding-block: var(--space-9);
+    }
+
+    .about-wave svg {
+        height: 90px;
+    }
+
+    /* Decoração reintroduzida apenas a partir do desktop — duas "colinas"
+       onduladas sobrepostas (verde-oliva atrás, laranja à frente) + linha
+       fina serpenteando por cima, mesmo canto inferior esquerdo do squiggle
+       das Especialidades. Traçado em um único SVG (não border-radius em
+       divs) para acompanhar fielmente o contorno orgânico da referência. */
+    .about-decorations {
+        display: block;
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .about-decoration-hills {
+        position: absolute;
+        left: -20px;
+        bottom: -40px;
+        width: 340px;
+        height: auto;
+    }
+
+    .about-decoration-hill-olive {
+        fill: #B9AF89;
+    }
+
+    .about-decoration-hill-orange {
+        fill: #FFB266;
+    }
+
+    .about-decoration-hill-line {
+        color: var(--color-accent);
+        opacity: 0.6;
+    }
+
+    .about-container {
+        grid-template-columns: minmax(0, 420px) 1fr;
+        grid-template-areas:
+            "visual header"
+            "visual body";
+        align-items: center;
+        gap: var(--space-8);
+    }
+
+    .about-visual .photo-wrapper {
+        max-width: 380px;
+    }
+
+    .about-header {
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .about-divider {
+        margin-inline: 0;
+    }
+
+    .about-body {
+        align-items: flex-start;
+        text-align: left;
+        gap: var(--space-5);
+    }
+
+    .about-cards {
+        flex-direction: row;
+        max-width: none;
+    }
+
+    .about-card {
+        display: flex;
+        flex: 1;
+    }
+
+    .about-card-link {
+        align-items: flex-start;
+        text-align: left;
+    }
+}
+
+@media (min-width: 1200px) {
+    .about-wave svg {
+        height: 120px;
+    }
+
+    .about-visual .photo-wrapper {
+        max-width: 420px;
+    }
+
+    .about-decoration-hills {
+        left: -30px;
+        bottom: -55px;
+        width: 400px;
+    }
+}

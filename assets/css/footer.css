@@ -1,0 +1,169 @@
+/* ===================================================== */
+/* FOOTER */
+/* ===================================================== */
+
+/* Padrão de rodapé atual do mercado: marca (logo + frase + redes) de um
+   lado, grupos de links do outro, barra final com copyright — 3 blocos
+   independentes que empilham no mobile e viram colunas no desktop. */
+
+.footer {
+    background-color: var(--color-footer-bg);
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-6);
+}
+
+.footer-top {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+    padding-bottom: var(--space-7);
+    border-bottom: 1px solid rgba(58, 58, 58, 0.12);
+}
+
+/* Marca — logo, frase curta de posicionamento, redes sociais */
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    max-width: 22rem;
+}
+
+/* Mesmo tamanho do logo no header (.logo-image em header.css) */
+
+.footer-logo-image {
+    height: 36px;
+    width: auto;
+}
+
+.footer-tagline {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    opacity: 0.85;
+}
+
+.footer-social {
+    display: flex;
+    gap: var(--space-3);
+}
+
+.footer-social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-bg);
+    color: var(--color-accent);
+    transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.footer-social-link svg {
+    width: 18px;
+    height: 18px;
+}
+
+.footer-social-link:hover {
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+/* Grupos de links — Navegação e Contato empilhados no mobile, lado a
+   lado a partir do desktop (mesmo breakpoint usado no resto do site) */
+
+.footer-links-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+}
+
+.footer-links-title {
+    display: block;
+    margin-bottom: var(--space-4);
+    font-family: var(--font-base);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text);
+}
+
+.footer-links-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.footer-link {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    opacity: 0.8;
+    transition: opacity var(--transition-fast), color var(--transition-fast);
+}
+
+.footer-link:hover {
+    color: var(--color-primary);
+    opacity: 1;
+}
+
+/* Barra final — copyright e crédito, sempre centralizados (mobile e
+   desktop), um embaixo do outro */
+
+.footer-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding-top: var(--space-6);
+}
+
+.footer-copyright {
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    color: var(--color-text);
+    opacity: 0.7;
+    text-align: center;
+}
+
+.footer-credit {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    color: var(--color-text);
+    opacity: 0.6;
+    text-align: center;
+}
+
+.footer-credit-link {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.footer-credit-link:hover {
+    color: var(--color-primary);
+    opacity: 1;
+}
+
+@media (min-width: 992px) {
+    .footer {
+        padding-top: var(--space-9);
+    }
+
+    .footer-logo-image {
+        height: 88px;
+    }
+
+    .footer-top {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .footer-links-group {
+        flex-direction: row;
+        gap: var(--space-9);
+    }
+}

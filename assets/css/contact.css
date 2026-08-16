@@ -1,0 +1,191 @@
+/* ===================================================== */
+/* CONTATO */
+/* ===================================================== */
+
+.contact {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-bg-alt);
+    padding-block: var(--space-8);
+}
+
+/* Onda de transição para o Footer — mesmo princípio do hero-wave. Sem
+   decoração colada no rodapé desta seção, orientação padrão. */
+
+.contact-wave {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    z-index: 1;
+    line-height: 0;
+    pointer-events: none;
+}
+
+.contact-wave svg {
+    display: block;
+    overflow: visible;
+    width: 100%;
+    height: 48px;
+}
+
+.contact-wave-path {
+    fill: var(--color-footer-bg);
+    filter: drop-shadow(0 -4px 6px rgba(58, 58, 58, 0.06));
+}
+
+.contact-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-6);
+    text-align: center;
+}
+
+.contact-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.contact-label {
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-secondary);
+}
+
+.contact-title {
+    font-family: var(--font-display);
+    font-size: var(--fs-hero-title);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-text);
+}
+
+/* Divisor diferente do padrão de barra única usado nas outras seções —
+   aqui são duas linhas curtas flanqueando um ícone de coração. */
+
+.contact-divider {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.contact-divider-line {
+    width: 40px;
+    height: 1px;
+    background-color: var(--color-border);
+}
+
+.contact-divider-icon {
+    width: 18px;
+    height: 18px;
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+.contact-description {
+    font-family: var(--font-body);
+    max-width: 24rem;
+    color: var(--color-text-light);
+}
+
+/* Métodos de contato — empilhados com linha horizontal entre eles no
+   mobile, viram uma linha só com divisores verticais no desktop. */
+
+.contact-methods {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 22rem;
+}
+
+.contact-method {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding-block: var(--space-5);
+}
+
+.contact-method:not(:first-child) {
+    border-top: 1px solid var(--color-border);
+}
+
+.contact-method-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: var(--space-2);
+    border-radius: var(--radius-full);
+    background-color: #F5E9E0;
+    color: var(--color-accent);
+}
+
+.contact-method-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.contact-method-label {
+    font-family: var(--font-base);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.contact-method-value {
+    font-family: var(--font-body);
+    color: var(--color-text);
+}
+
+.contact-method-value:hover {
+    color: var(--color-primary);
+}
+
+.contact-method-hint {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+}
+
+@media (min-width: 992px) {
+    .contact {
+        padding-block: var(--space-9);
+    }
+
+    .contact-wave svg {
+        height: 90px;
+    }
+
+    .contact-methods {
+        flex-direction: row;
+        justify-content: center;
+        max-width: none;
+        width: auto;
+    }
+
+    .contact-method {
+        padding-block: 0;
+        padding-inline: var(--space-8);
+    }
+
+    .contact-method:not(:first-child) {
+        border-top: none;
+        border-left: 1px solid var(--color-border);
+    }
+}
+
+@media (min-width: 1200px) {
+    .contact-wave svg {
+        height: 120px;
+    }
+}

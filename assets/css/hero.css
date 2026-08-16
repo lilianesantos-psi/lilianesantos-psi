@@ -1,0 +1,278 @@
+/* ===================================================== */
+/* HERO */
+/* ===================================================== */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding-top: var(--space-5);
+    padding-bottom: var(--space-7);
+}
+
+/* Onda de transição para a próxima seção — preenchida com a cor de
+   fundo dela, para que as duas seções se conectem de forma contínua
+   e orgânica, em vez de um corte reto entre cores diferentes. */
+
+.hero-wave {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    z-index: 1;
+    line-height: 0;
+    pointer-events: none;
+}
+
+.hero-wave svg {
+    display: block;
+    overflow: visible;
+    width: 100%;
+    height: 48px;
+}
+
+/* Sombra sutil por cima da curva, como se a próxima seção estivesse
+   ligeiramente elevada sobre o Hero — mesma cor usada em --shadow-sm/md,
+   só que projetada para cima (dy negativo) em vez de para baixo. */
+
+.hero-wave-path {
+    fill: var(--color-bg-alt);
+    filter: drop-shadow(0 -4px 6px rgba(58, 58, 58, 0.06));
+}
+
+/* Camada de decoração — separada do conteúdo, não interativa.
+   Escondida no mobile por design (item só cabe com respiro no desktop). */
+
+.hero-decorations {
+    display: none;
+}
+
+.hero-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-7);
+}
+
+/* Coluna visual — vem primeiro visualmente no mobile (order),
+   mantendo o heading antes da imagem na ordem semântica do HTML. */
+
+.hero-visual {
+    display: flex;
+    justify-content: center;
+    order: -1;
+}
+
+.photo-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 260px;
+}
+
+.photo {
+    width: 100%;
+    height: auto;
+}
+
+/* Coluna de texto */
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    text-align: center;
+}
+
+.hero-label {
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-secondary);
+}
+
+.hero-title {
+    font-family: var(--font-heading);
+    font-size: var(--fs-hero-title);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    line-height: 1.1;
+}
+
+.hero-register {
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--color-text);
+}
+
+.hero-divider {
+    width: 96px;
+    height: 3px;
+    background-color: var(--color-secondary);
+    border-radius: var(--radius-full);
+    margin-block: var(--space-2);
+    margin-inline: auto;
+}
+
+.hero-description {
+    font-family: var(--font-body);
+    max-width: 300px;
+    color: var(--color-text);
+}
+
+.hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: var(--space-4);
+    margin-top: var(--space-3);
+}
+
+.hero-actions .button-primary {
+    width: 100%;
+    max-width: 22rem;
+    justify-content: center;
+}
+
+@media (min-width: 992px) {
+    .hero {
+        padding-top: var(--space-6);
+        padding-bottom: var(--space-9);
+    }
+
+    .hero-wave svg {
+        height: 90px;
+    }
+
+    /* Decoração reintroduzida apenas a partir do desktop, em camadas
+       independentes: blob (fundo) → cluster (ilustração + folhas) */
+    .hero-decorations {
+        display: block;
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .hero-decoration-blob {
+        position: absolute;
+        right: -70px;
+        bottom: -70px;
+        width: 220px;
+        height: 220px;
+        border-radius: 58% 42% 45% 55% / 55% 60% 40% 45%;
+        background: radial-gradient(circle at 32% 28%,
+                #E9E4CE 0%,
+                var(--color-decoration-blob) 55%,
+                #D8C3A6 100%);
+    }
+
+    .hero-decoration-cluster {
+        position: absolute;
+        right: -10px;
+        bottom: -20px;
+        width: 140px;
+    }
+
+    .hero-decoration-tree {
+        display: block;
+        width: 100%;
+        height: auto;
+        filter: drop-shadow(0 10px 18px rgba(58, 58, 58, 0.07));
+    }
+
+    /* Folhas — detalhe extra, reservado para o tier de desktop maior (1200px) */
+    .hero-decoration-leaf {
+        display: none;
+    }
+
+    .hero-container {
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        gap: var(--space-7);
+    }
+
+    .hero-visual {
+        order: 2;
+        flex: 0 1 auto;
+        justify-content: flex-end;
+    }
+
+    .photo-wrapper {
+        max-width: 420px;
+    }
+
+    .hero-content {
+        order: 1;
+        flex: 1;
+        min-width: 480px;
+        align-items: flex-start;
+        text-align: left;
+        max-width: 32rem;
+    }
+
+    .hero-divider {
+        margin-inline: 0;
+    }
+
+    .hero-actions {
+        flex-direction: row;
+        width: auto;
+        gap: var(--space-7);
+    }
+
+    .hero-actions .button-primary {
+        width: auto;
+    }
+}
+
+@media (min-width: 1200px) {
+    .hero-wave svg {
+        height: 120px;
+    }
+
+    .hero-decoration-blob {
+        right: -80px;
+        bottom: -90px;
+        width: 260px;
+        height: 260px;
+    }
+
+    .hero-decoration-cluster {
+        width: 170px;
+    }
+
+    /* Pequenos detalhes botânicos — orbitam a ilustração principal */
+    .hero-decoration-leaf {
+        display: block;
+        position: absolute;
+        color: var(--color-primary);
+    }
+
+    .hero-decoration-leaf-a {
+        top: 20%;
+        left: 4%;
+        width: 14px;
+        transform: rotate(-14deg);
+    }
+
+    .hero-decoration-leaf-b {
+        top: 30%;
+        left: 9%;
+        width: 17px;
+        transform: rotate(10deg);
+    }
+
+    .photo-wrapper {
+        max-width: 480px;
+    }
+}

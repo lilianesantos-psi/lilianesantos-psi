@@ -1,0 +1,353 @@
+/* ===================================================== */
+/* PERGUNTAS FREQUENTES */
+/* ===================================================== */
+
+.faq {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-bg);
+    padding-block: var(--space-8);
+}
+
+/* Onda de transição para a seção de Depoimentos — mesmo princípio do
+   hero-wave. Orientação padrão (crista à esquerda): a decoração desta
+   seção fica presa ao cabeçalho (ver .faq-decorations acima), não ao
+   rodapé dinâmico, então não corre risco de ficar coberta aqui. */
+
+.faq-wave {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    z-index: 1;
+    line-height: 0;
+    pointer-events: none;
+}
+
+.faq-wave svg {
+    display: block;
+    overflow: visible;
+    width: 100%;
+    height: 48px;
+}
+
+.faq-wave-path {
+    fill: var(--color-bg-alt);
+    filter: drop-shadow(0 -4px 6px rgba(58, 58, 58, 0.06));
+}
+
+/* Camada de decoração — círculo (div, mesma técnica do hero-decoration-blob)
+   + linhas onduladas (SVG de ponta a ponta). Ao contrário das decorações
+   anteriores, aparece já no mobile (a referência mostra as linhas cortando
+   a base da tela também no recorte de telefone), só ganha mais respiro e
+   escala a partir do desktop.
+
+   Fica ancorada em .faq-header (não em .faq) de propósito: o cabeçalho
+   tem altura estável, então a decoração não se move quando um item do
+   acordeão abre e a lista cresce ao lado. `left` compensa o padding do
+   .container, já que aqui a referência passa a ser o cabeçalho (que
+   começa depois desse padding), não mais a borda da seção. */
+
+.faq-decorations {
+    position: absolute;
+    top: calc(100% + var(--space-6));
+    left: calc(-1 * var(--container-padding));
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    height: 180px;
+}
+
+.faq-decoration-blob {
+    position: absolute;
+    left: -60px;
+    bottom: -80px;
+    width: 260px;
+    height: 260px;
+    border-radius: var(--radius-full);
+    background-color: #FBD9A6;
+}
+
+/* Confinadas à faixa esquerda (não esticam a seção toda) — na referência
+   as linhas terminam antes da coluna de perguntas, então usam a proporção
+   nativa do viewBox (sem "none") em vez de esticar 100% da largura. */
+
+.faq-decoration-lines {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 260px;
+    height: auto;
+}
+
+.faq-decoration-line-olive {
+    color: var(--color-secondary);
+}
+
+.faq-decoration-line-dark {
+    color: var(--color-accent);
+}
+
+.faq-decoration-line-orange {
+    color: var(--color-primary);
+}
+
+.faq-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+}
+
+/* Cabeçalho da seção — label, título, divisor, descrição */
+
+.faq-header {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    text-align: center;
+}
+
+.faq-label {
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-secondary);
+}
+
+.faq-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--color-text);
+}
+
+.faq-divider {
+    width: 64px;
+    height: 3px;
+    background-color: var(--color-secondary);
+    border-radius: var(--radius-full);
+    margin-inline: auto;
+}
+
+.faq-description {
+    font-family: var(--font-body);
+    max-width: 26rem;
+    color: var(--color-text-light);
+}
+
+/* Lista de perguntas — acordeão. Cada <li> é o cartão inteiro (pergunta +
+   resposta), fundo e borda ficam no <li> para que, aberto, a área da
+   resposta pareça parte da mesma caixa em vez de dois blocos separados. */
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    counter-reset: faq-item;
+}
+
+.faq-item {
+    counter-increment: faq-item;
+    background-color: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: background-color var(--transition-base);
+}
+
+.faq-item.is-open {
+    background-color: #F5E3D2;
+    border-color: transparent;
+}
+
+.faq-question-heading {
+    margin: 0;
+}
+
+.faq-question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    width: 100%;
+    padding: var(--space-4);
+    background: none;
+    border: none;
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    text-align: left;
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.faq-question-text::before {
+    content: counter(faq-item) ". ";
+}
+
+/* Ícone "+"/"−" desenhado com duas barras via pseudo-elementos — a barra
+   vertical encolhe no estado aberto, virando um traço só, com transição
+   suave em vez de troca instantânea de ícone. */
+
+.faq-question-icon {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.faq-question-icon::before,
+.faq-question-icon::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    background-color: var(--color-secondary);
+    transition: transform var(--transition-base), background-color var(--transition-base);
+}
+
+.faq-question-icon::before {
+    width: 12px;
+    height: 2px;
+    transform: translate(-50%, -50%);
+}
+
+.faq-question-icon::after {
+    width: 2px;
+    height: 12px;
+    transform: translate(-50%, -50%);
+}
+
+.faq-item.is-open .faq-question-icon::before,
+.faq-item.is-open .faq-question-icon::after {
+    background-color: var(--color-primary);
+}
+
+.faq-item.is-open .faq-question-icon::after {
+    transform: translate(-50%, -50%) scaleY(0);
+}
+
+/* Animação de altura via max-height + JS. Tentamos primeiro o truque só-CSS
+   de grid-template-rows (0fr → 1fr), mas ele depende do navegador zerar o
+   tamanho mínimo automático do item quando overflow não é visible — em
+   alguns motores isso não acontece com o container em altura automática, e
+   sobra uma fresta com a primeira linha da resposta visível mesmo fechado.
+   max-height é mais garantido: o JS mede a altura real do conteúdo
+   (scrollHeight) e define esse valor no clique, em vez de depender de um
+   número fixo arbitrário (que faria a transição parecer rápida ou lenta
+   demais dependendo do tamanho da resposta). Fica em fluxo normal: abrir
+   uma pergunta empurra as seguintes para baixo (esperado num acordeão) —
+   só a decoração, ancorada em .faq-header, fica de fora disso. */
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transition-base);
+}
+
+/* flex + gap em vez de padding individual por parágrafo — algumas
+   respostas têm mais de um <p>, e um padding-bottom por parágrafo não
+   criaria respiro nenhum entre eles (o de cima não tem padding-top). */
+
+.faq-answer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: 0 var(--space-4) var(--space-4);
+    overflow: hidden;
+}
+
+.faq-answer-text {
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    color: var(--color-text-light);
+}
+
+@media (min-width: 992px) {
+    .faq {
+        padding-block: var(--space-9);
+    }
+
+    .faq-wave svg {
+        height: 90px;
+    }
+
+    .faq-decorations {
+        height: 260px;
+    }
+
+    .faq-decoration-blob {
+        left: -80px;
+        bottom: -120px;
+        width: 360px;
+        height: 360px;
+    }
+
+    /* Largura limitada para não alcançar a lista de perguntas: com
+       .faq-header em 380px + padding do container (24px) + gap (96px),
+       a lista começa a ~500px da borda esquerda da seção — a linha
+       precisa terminar bem antes disso. */
+    .faq-decoration-lines {
+        width: 340px;
+    }
+
+    .faq-container {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: var(--space-9);
+    }
+
+    .faq-header {
+        flex: 0 1 380px;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .faq-divider {
+        margin-inline: 0;
+    }
+
+    .faq-list {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .faq-question {
+        font-size: 1rem;
+        padding: var(--space-4) var(--space-5);
+    }
+
+    .faq-answer-inner {
+        padding: 0 var(--space-5) var(--space-5);
+    }
+
+    .faq-answer-text {
+        font-size: 1rem;
+    }
+}
+
+@media (min-width: 1200px) {
+    .faq-wave svg {
+        height: 120px;
+    }
+
+    .faq-decorations {
+        height: 300px;
+    }
+
+    .faq-decoration-blob {
+        left: -100px;
+        bottom: -140px;
+        width: 420px;
+        height: 420px;
+    }
+
+    .faq-decoration-lines {
+        width: 380px;
+    }
+}

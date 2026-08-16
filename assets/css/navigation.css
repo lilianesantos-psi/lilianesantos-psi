@@ -1,0 +1,60 @@
+/* ===================================================== */
+/* NAVIGATION */
+/* ===================================================== */
+
+.navigation-list {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.navigation-link {
+    position: relative;
+    display: inline-block;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-text);
+    padding-bottom: var(--space-2);
+    transition: color var(--transition-fast);
+}
+
+.navigation-link:hover {
+    color: var(--color-primary);
+}
+
+.navigation-link.is-active {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+/* Indicador do link ativo — um único elemento que desliza entre os
+   links (via JS, com transform/width) em vez de um ::after estático
+   por link. Faz sentido só na barra horizontal do desktop; no menu
+   mobile (dropdown vertical) a cor/peso do link já basta. */
+
+.navigation-indicator {
+    display: none;
+}
+
+@media (min-width: 992px) {
+    .navigation {
+        position: relative;
+    }
+
+    .navigation-list {
+        gap: var(--space-10);
+    }
+
+    .navigation-indicator {
+        display: block;
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 2px;
+        width: 0;
+        background-color: var(--color-primary);
+        border-radius: var(--radius-full);
+        transition: transform var(--transition-base), width var(--transition-base);
+        pointer-events: none;
+    }
+}

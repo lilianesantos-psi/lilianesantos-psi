@@ -1,0 +1,73 @@
+/* ===================================================== */
+/* BUTTONS */
+/* ===================================================== */
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-6);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    white-space: nowrap;
+    transition: background-color var(--transition-fast),
+        color var(--transition-fast),
+        transform var(--transition-fast);
+}
+
+.button:hover {
+    transform: translateY(-2px);
+}
+
+.button-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    transition: transform var(--transition-fast);
+}
+
+.button:hover .button-icon {
+    transform: translateX(3px);
+}
+
+/* Primário — laranja preenchido */
+
+.button-primary {
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+}
+
+.button-primary:hover {
+    background-color: var(--color-primary-dark);
+}
+
+/* Outline — transparente, borda e texto em laranja */
+
+.button-outline {
+    background-color: transparent;
+    border: 1.5px solid var(--color-primary);
+    color: var(--color-primary);
+}
+
+.button-outline:hover {
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+}
+
+/* Link — texto com ícone, sem preenchimento */
+
+.button-link {
+    padding: 0;
+    color: var(--color-text);
+    font-weight: 500;
+}
+
+.button-link:hover {
+    color: var(--color-primary);
+    transform: none;
+}
+
+.button-link:hover .button-icon {
+    transform: translateX(3px);
+}

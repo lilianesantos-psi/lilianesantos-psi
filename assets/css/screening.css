@@ -1,0 +1,139 @@
+/* ===================================================== */
+/* AGENDAR TRIAGEM */
+/* ===================================================== */
+
+.screening {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+    background-color: var(--color-bg-alt);
+    padding-block: var(--space-8);
+}
+
+/* Onda de transição para a seção Especialidades — preenchida com a cor
+   de fundo dela, mesmo princípio do hero-wave. */
+
+.screening-wave {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    z-index: 1;
+    line-height: 0;
+    pointer-events: none;
+}
+
+.screening-wave svg {
+    display: block;
+    overflow: visible;
+    width: 100%;
+    height: 48px;
+}
+
+.screening-wave-path {
+    fill: var(--color-bg);
+    filter: drop-shadow(0 -4px 6px rgba(58, 58, 58, 0.06));
+}
+
+/* Coluna visual — fica fora de .container para poder sangrar até a
+   borda direita da tela a partir do desktop (ver media query abaixo). */
+
+.screening-visual {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+}
+
+/* Foto espelhada — o recorte original "abre" para a esquerda (era
+   pensado para sangrar pela borda esquerda em .signs-decorations);
+   invertido aqui para fechar contra a borda direita da seção. */
+
+.screening-visual .photo {
+    transform: scaleX(-1);
+}
+
+.screening-container {
+    position: relative;
+    z-index: 1;
+}
+
+.screening-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    text-align: center;
+}
+
+.screening-label {
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-secondary);
+}
+
+.screening-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--color-text);
+}
+
+.screening-divider {
+    width: 64px;
+    height: 3px;
+    background-color: var(--color-secondary);
+    border-radius: var(--radius-full);
+    margin-inline: auto;
+}
+
+.screening-description {
+    font-family: var(--font-body);
+    max-width: 30rem;
+    color: var(--color-text-light);
+}
+
+@media (min-width: 992px) {
+    .screening {
+        padding-block: var(--space-9);
+    }
+
+    .screening-wave svg {
+        height: 90px;
+    }
+
+    /* Sangra até a borda direita real da tela — posicionada em relação
+       à seção (largura cheia), não ao .container (que tem max-width). */
+    .screening-visual {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: 0;
+        z-index: 0;
+        justify-content: flex-end;
+        align-items: center;
+        pointer-events: none;
+    }
+
+    .screening-content {
+        align-items: flex-start;
+        text-align: left;
+        max-width: 34rem;
+    }
+
+    .screening-divider {
+        margin-inline: 0;
+    }
+}
+
+@media (min-width: 1200px) {
+    .screening-wave svg {
+        height: 120px;
+    }
+}

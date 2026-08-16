@@ -1,0 +1,348 @@
+/* ===================================================== */
+/* DEPOIMENTOS */
+/* ===================================================== */
+
+/* Texto, nomes e avaliações são reais (depoimentos do Google). Só os
+   avatares seguem como placeholder até fotos reais chegarem. */
+
+.testimonials {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-bg-alt);
+    padding-block: var(--space-8);
+}
+
+/* Onda de transição para a seção de Localização — mesmo princípio do
+   hero-wave. Sem decoração colada no rodapé desta seção, então segue a
+   orientação padrão (crista à esquerda). */
+
+.testimonials-wave {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    z-index: 1;
+    line-height: 0;
+    pointer-events: none;
+}
+
+.testimonials-wave svg {
+    display: block;
+    overflow: visible;
+    width: 100%;
+    height: 48px;
+}
+
+.testimonials-wave-path {
+    fill: var(--color-bg);
+    filter: drop-shadow(0 -4px 6px rgba(58, 58, 58, 0.06));
+}
+
+/* Camada de decoração — aspas grandes no canto superior direito,
+   escondida no mobile (a referência não mostra nada equivalente lá). */
+
+.testimonials-decorations {
+    display: none;
+}
+
+.testimonials-decoration-quote {
+    color: var(--color-secondary);
+    opacity: 0.5;
+}
+
+.testimonials-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+/* Cabeçalho — alinhado à esquerda mesmo no mobile (diferente do padrão
+   centralizado usado nas seções anteriores; a própria referência mobile
+   mostra o texto encostado na margem esquerda, não centralizado). */
+
+.testimonials-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    text-align: left;
+}
+
+.testimonials-label {
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-secondary);
+}
+
+.testimonials-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--color-text);
+}
+
+.testimonials-divider {
+    width: 64px;
+    height: 3px;
+    background-color: var(--color-secondary);
+    border-radius: var(--radius-full);
+}
+
+/* Carrossel — scroll-snap nativo faz o "arrastar"; JS só sincroniza os
+   dots com a posição de rolagem e move o track nos botões prev/next
+   (ver main.js). Setas ficam fora da faixa de cartões, escondidas no
+   mobile (lá a navegação é só por arraste/dots, como na referência). */
+
+/* padding-inline reserva o espaço das setas dentro do próprio container
+   (não como bleed negativo fora dele) — isso evita as setas caindo fora
+   da viewport em telas de desktop mais estreitas (992–1200px), onde o
+   container quase não tem margem sobrando ao redor. */
+
+.testimonials-carousel {
+    position: relative;
+}
+
+.testimonials-track {
+    display: flex;
+    gap: var(--space-5);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--space-5);
+    scrollbar-width: none;
+}
+
+.testimonials-track::-webkit-scrollbar {
+    display: none;
+}
+
+.testimonial-card {
+    flex: 0 0 82%;
+    scroll-snap-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding: var(--space-5);
+    background-color: #F6E9DE;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.testimonial-quote-icon {
+    width: 28px;
+    height: 22px;
+    color: var(--color-primary);
+}
+
+/* Caixa de texto com altura fixa (~3 linhas) para manter o cartão do
+   mesmo tamanho independente do tamanho do depoimento real. Quando o
+   texto excede esse espaço, o "Ler mais" (ver main.js) troca o
+   overflow de hidden para auto — vira uma rolagem dentro da MESMA
+   altura, o cartão nunca cresce. */
+
+.testimonial-text-box {
+    position: relative;
+    max-height: 4.8em;
+    overflow: hidden;
+}
+
+.testimonial-text-box.is-expanded {
+    overflow-y: auto;
+}
+
+.testimonial-text-box::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 1.4em;
+    background: linear-gradient(to bottom, rgba(246, 233, 222, 0), #F6E9DE);
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity var(--transition-fast);
+}
+
+.testimonial-text-box.is-expanded::after {
+    opacity: 0;
+}
+
+.testimonial-text {
+    font-family: var(--font-body);
+    color: var(--color-text);
+}
+
+.testimonial-read-more {
+    display: none;
+    align-self: flex-start;
+    font-family: var(--font-base);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.testimonial-read-more.is-visible {
+    display: inline-flex;
+}
+
+.testimonial-read-more:hover {
+    color: var(--color-primary-dark);
+}
+
+/* margin-top: auto empurra o bloco para o rodapé do cartão — como os
+   cartões da mesma linha já esticam para a mesma altura (align-items:
+   stretch padrão do .testimonials-track), isso alinha foto/nome/estrelas
+   entre cartões mesmo quando o texto acima varia de tamanho ou o "Ler
+   mais" aparece só em alguns. */
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: auto;
+}
+
+/* Iniciais no lugar de foto real — evita usar a foto de perfil do
+   Google sem consentimento explícito para esse uso (LGPD). */
+
+.testimonial-avatar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.testimonial-author-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.testimonial-name {
+    font-family: var(--font-base);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.testimonial-rating {
+    display: flex;
+    gap: 2px;
+    color: var(--color-secondary);
+}
+
+.testimonial-rating svg {
+    width: 16px;
+    height: 16px;
+}
+
+.testimonials-nav {
+    display: none;
+}
+
+/* Dots — indicam a posição no carrossel, clicáveis (ver main.js) */
+
+.testimonials-dots {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-2);
+}
+
+.testimonials-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-decoration-blob);
+    transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.testimonials-dot.is-active {
+    background-color: var(--color-primary);
+    transform: scale(1.2);
+}
+
+@media (min-width: 992px) {
+    .testimonials {
+        padding-block: var(--space-9);
+    }
+
+    .testimonials-wave svg {
+        height: 90px;
+    }
+
+    .testimonials-decorations {
+        display: block;
+        position: absolute;
+        top: var(--space-7);
+        right: var(--container-padding);
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .testimonials-decoration-quote {
+        width: 90px;
+        height: 70px;
+    }
+
+    .testimonials-carousel {
+        padding-inline: 64px;
+    }
+
+    .testimonials-track {
+        gap: var(--space-6);
+    }
+
+    .testimonial-card {
+        flex-basis: calc((100% - 2 * var(--space-6)) / 3);
+    }
+
+    .testimonials-nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 48px;
+        height: 48px;
+        border-radius: var(--radius-full);
+        background-color: var(--color-secondary);
+        color: var(--color-bg);
+        z-index: 1;
+    }
+
+    .testimonials-nav svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .testimonials-nav-prev {
+        left: 0;
+    }
+
+    .testimonials-nav-next {
+        right: 0;
+    }
+}
+
+@media (min-width: 1200px) {
+    .testimonials-wave svg {
+        height: 120px;
+    }
+
+    .testimonials-decoration-quote {
+        width: 110px;
+        height: 86px;
+    }
+}
