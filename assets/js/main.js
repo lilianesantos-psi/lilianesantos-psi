@@ -149,6 +149,22 @@ navigationLinks.forEach((link) => {
     });
 });
 
+/* Atalhos da seção Especialidades — mesma rolagem suave dos links do
+   header, mas sem afetar o link ativo do menu principal */
+
+const specialtiesShortcutLinks = Array.from(document.querySelectorAll('.specialties-shortcut[href^="#"]'));
+
+specialtiesShortcutLinks.forEach((link) => {
+    link.addEventListener('click', (event) => {
+        const target = document.getElementById(link.getAttribute('href').slice(1));
+
+        if (!target) return;
+
+        event.preventDefault();
+        scrollToSection(target);
+    });
+});
+
 /* Também atualiza o link ativo pela posição de rolagem, não só pelo clique */
 
 const observedSections = navigationLinks

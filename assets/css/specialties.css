@@ -92,6 +92,73 @@
     color: var(--color-text-light);
 }
 
+/* Atalhos — grade de 4 links de âncora para pular direto a cada item da
+   lista abaixo; ícone de linha (não foto, para não repetir as fotos que
+   já aparecem grandes em cada item) + número + título compacto */
+
+.specialties-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+}
+
+.specialties-shortcut {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-5) var(--space-3);
+    text-align: center;
+    background-color: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.specialties-shortcut:hover,
+.specialties-shortcut:focus-visible {
+    transform: translateY(-4px);
+    border-color: var(--color-primary);
+    box-shadow: 0 12px 24px rgba(58, 58, 58, 0.08);
+}
+
+.specialties-shortcut-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    color: var(--color-primary);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+}
+
+.specialties-shortcut:nth-child(even) .specialties-shortcut-icon {
+    color: var(--color-secondary);
+}
+
+.specialties-shortcut-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.specialties-shortcut-number {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--color-secondary);
+}
+
+.specialties-shortcut-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--color-text);
+}
+
 /* Lista de especialidades — 4 itens do mesmo tipo, alternância feita em CSS */
 
 .specialties-list {
@@ -205,6 +272,10 @@
 
     .specialties-divider {
         margin-inline: 0;
+    }
+
+    .specialties-shortcuts {
+        grid-template-columns: repeat(4, 1fr);
     }
 
     .specialties-list {

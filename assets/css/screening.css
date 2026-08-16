@@ -41,10 +41,7 @@
    borda direita da tela a partir do desktop (ver media query abaixo). */
 
 .screening-visual {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    justify-content: center;
+    display: none;
 }
 
 /* Foto espelhada — o recorte original "abre" para a esquerda (era
@@ -109,8 +106,10 @@
     }
 
     /* Sangra até a borda direita real da tela — posicionada em relação
-       à seção (largura cheia), não ao .container (que tem max-width). */
+       à seção (largura cheia), não ao .container (que tem max-width).
+       Só aparece a partir do desktop; no mobile a imagem fica oculta. */
     .screening-visual {
+        display: flex;
         position: absolute;
         top: 0;
         bottom: 0;
