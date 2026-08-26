@@ -143,14 +143,6 @@
     height: 24px;
 }
 
-.specialties-shortcut-number {
-    font-family: var(--font-body);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    color: var(--color-secondary);
-}
-
 .specialties-shortcut-title {
     font-family: var(--font-display);
     font-size: 1rem;
@@ -179,14 +171,6 @@
     align-items: center;
     gap: var(--space-3);
     text-align: center;
-}
-
-.specialty-number {
-    font-family: var(--font-body);
-    font-size: 0.875rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    color: var(--color-secondary);
 }
 
 .specialty-title {
