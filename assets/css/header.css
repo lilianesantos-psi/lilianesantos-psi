@@ -14,6 +14,48 @@
     transform: translateY(-100%);
 }
 
+/* Barra de redes sociais — camada própria acima do header-container,
+   visível apenas no mobile (some a partir do desktop, ver media query) */
+
+.header-topbar {
+    background-color: var(--color-bg-alt);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.header-topbar-container {
+    display: flex;
+    justify-content: center;
+    padding-block: var(--space-2);
+}
+
+.header-social {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.header-social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 1.5px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    color: var(--color-primary);
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.header-social-link svg {
+    width: 16px;
+    height: 16px;
+}
+
+.header-social-link:hover {
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+}
+
 .header-container {
     position: relative;
     display: flex;
@@ -95,6 +137,10 @@
 }
 
 @media (min-width: 992px) {
+    .header-topbar {
+        display: none;
+    }
+
     .header-container {
         padding-block: var(--space-2);
     }
