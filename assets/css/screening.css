@@ -4,7 +4,8 @@
 
 .screening {
     position: relative;
-    overflow: hidden;
+    overflow: hidden; /* fallback para navegadores sem suporte a clip */
+    overflow: clip; /* recorta como hidden, mas não cria área rolável */
     display: flex;
     flex-direction: column;
     gap: var(--space-7);
@@ -49,7 +50,7 @@
    invertido aqui para fechar contra a borda direita da seção. */
 
 .screening-visual .photo {
-    transform: scaleX(-1) translateY(var(--space-6));
+    transform: scaleX(-1);
 }
 
 .screening-container {
@@ -96,6 +97,48 @@
     color: var(--color-text-light);
 }
 
+/* Indicações da triagem — lista sempre alinhada à esquerda (mesmo no
+   mobile, onde o restante do conteúdo é centralizado): marcadores
+   centralizados desalinham a leitura item a item. O bloco em si
+   continua centralizado pelo align-items do .screening-content. */
+
+.screening-indications {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    width: 100%;
+    max-width: 30rem;
+    margin-block: var(--space-2);
+    text-align: left;
+}
+
+.screening-indication {
+    position: relative;
+    padding-left: var(--space-5);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    color: var(--color-text-light);
+}
+
+/* Marcador — ponto laranja próprio, em vez do bullet nativo, para
+   controlar cor, tamanho e alinhamento com a primeira linha do texto */
+
+.screening-indication::before {
+    content: "";
+    position: absolute;
+    top: 0.6em;
+    left: var(--space-1);
+    width: 7px;
+    height: 7px;
+    background-color: var(--color-primary);
+    border-radius: var(--radius-full);
+}
+
+.screening-indication-title {
+    font-weight: 700;
+    color: var(--color-text);
+}
+
 @media (min-width: 992px) {
     .screening {
         padding-block: var(--space-9);
@@ -107,16 +150,22 @@
 
     /* Sangra até a borda direita real da tela — posicionada em relação
        à seção (largura cheia), não ao .container (que tem max-width).
-       Só aparece a partir do desktop; no mobile a imagem fica oculta. */
+       Só aparece a partir do desktop; no mobile a imagem fica oculta.
+       Ancorada na BASE (flex-end), não centralizada: a foto tem a borda
+       inferior reta, que precisa ficar sempre escondida atrás da onda —
+       centralizada, ela "sobe" e fica à mostra quando o conteúdo cresce.
+       bottom: 3rem deixa a base da foto ~3rem acima do fim da seção —
+       ainda dentro da área coberta pela onda (90–120px), mas sem que a
+       onda esconda a mesa e a girafa da ilustração. */
     .screening-visual {
         display: flex;
         position: absolute;
         top: 0;
-        bottom: 0;
+        bottom: var(--space-7);
         right: 0;
         z-index: 0;
         justify-content: flex-end;
-        align-items: center;
+        align-items: flex-end;
         pointer-events: none;
     }
 

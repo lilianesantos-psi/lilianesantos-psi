@@ -4,7 +4,8 @@
 
 .hero {
     position: relative;
-    overflow: hidden;
+    overflow: hidden; /* fallback para navegadores sem suporte a clip */
+    overflow: clip; /* recorta como hidden, mas não cria área rolável */
     padding-top: var(--space-5);
     padding-bottom: var(--space-7);
 }
@@ -121,6 +122,17 @@
     margin-inline: auto;
 }
 
+/* Frase de abertura — destaque entre o divisor e a descrição */
+
+.hero-lead {
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.4;
+    max-width: 300px;
+    color: var(--color-text);
+}
+
 .hero-description {
     font-family: var(--font-body);
     max-width: 300px;
@@ -222,6 +234,13 @@
 
     .hero-divider {
         margin-inline: 0;
+    }
+
+    /* Mais larga que a descrição: em 300px a frase em 20px quebrava em
+       4 linhas, deixando uma coluna vazia ao lado do texto */
+    .hero-lead {
+        font-size: 1.25rem;
+        max-width: 26rem;
     }
 
     .hero-actions {

@@ -8,6 +8,7 @@
     <meta name="description"
         content="Psicóloga especializada em psicoterapia infantil, orientação parental e neuropsicologia.">
 
+    <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
     <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
@@ -16,12 +17,14 @@
     <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/favicon-512x512.png">
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 
+    <!-- Fontes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
         rel="stylesheet">
 
+    <!-- CSS -->
     <link rel="stylesheet" href="assets/css/variables.css">
     <link rel="stylesheet" href="assets/css/base.css">
     <link rel="stylesheet" href="assets/css/buttons.css">
@@ -36,17 +39,29 @@
     <link rel="stylesheet" href="assets/css/location.css">
     <link rel="stylesheet" href="assets/css/contact.css">
     <link rel="stylesheet" href="assets/css/footer.css">
+
+    <!-- Analytics — Umami (sem cookies, não coleta dados pessoais).
+         defer: não bloqueia a renderização da página.
+         Substituir UMAMI_WEBSITE_ID pelo ID gerado no painel do Umami. -->
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="UMAMI_WEBSITE_ID"></script>
 </head>
 
 <body>
 
+    <!-- ===================================================== -->
+    <!-- HEADER -->
+    <!-- ===================================================== -->
+
     <header class="header">
 
+        <!-- Barra de redes sociais — visível apenas no mobile, some a
+             partir do desktop via CSS (breakpoint em header.css) -->
         <div class="header-topbar">
             <div class="container header-topbar-container">
                 <ul class="header-social">
                     <li>
                         <a href="https://wa.me/5519992935506?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta."
+                            data-umami-event="agendamento" data-umami-event-canal="whatsapp" data-umami-event-origem="header-topbar" data-umami-event-servico="consulta"
                             target="_blank" rel="noopener" class="header-social-link" aria-label="WhatsApp">
                             <svg viewBox="0 0 24 24" fill="none">
                                 <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" stroke="currentColor"
@@ -60,6 +75,7 @@
 
                     <li>
                         <a href="mailto:ampliipsicologia@gmail.com?subject=Agendamento%20de%20Consulta&amp;body=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta."
+                            data-umami-event="agendamento" data-umami-event-canal="email" data-umami-event-origem="header-topbar" data-umami-event-servico="consulta"
                             class="header-social-link" aria-label="E-mail">
                             <svg viewBox="0 0 24 24" fill="none">
                                 <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor"
@@ -111,14 +127,17 @@
                         <a href="#contato" class="navigation-link">Contato</a>
                     </li>
 
+                    <!-- CTA duplicado aqui apenas para o menu mobile; some no desktop via CSS -->
                     <li class="navigation-item navigation-item-cta">
                         <a href="https://wa.me/5519992935506?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta."
+                            data-umami-event="agendamento" data-umami-event-canal="whatsapp" data-umami-event-origem="menu-mobile" data-umami-event-servico="consulta"
                             target="_blank" rel="noopener" class="button button-primary">Agendar Consulta</a>
                     </li>
                 </ul>
             </nav>
 
             <a href="https://wa.me/5519992935506?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta."
+                data-umami-event="agendamento" data-umami-event-canal="whatsapp" data-umami-event-origem="header" data-umami-event-servico="consulta"
                 target="_blank" rel="noopener" class="button button-primary header-cta">Agendar Consulta</a>
 
             <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false"
@@ -130,15 +149,22 @@
         </div>
     </header>
 
+    <!-- ===================================================== -->
+    <!-- HERO -->
+    <!-- ===================================================== -->
+
     <main>
         <section class="hero" id="home">
 
+            <!-- Decorações — camadas independentes do conteúdo:
+                 blob orgânico (fundo) → cluster com árvore + folhas -->
             <div class="hero-decorations" aria-hidden="true">
                 <div class="hero-decoration-blob"></div>
 
                 <div class="hero-decoration-cluster">
                     <img src="assets/images/decoracao.png" alt="" class="hero-decoration-tree">
 
+                    <!-- Folhas desenhadas em SVG: não fazem parte de decoracao.png -->
                     <svg class="hero-decoration-leaf hero-decoration-leaf-a" viewBox="0 0 24 32" fill="none">
                         <path d="M12 2C4 8 2 18 12 30C22 18 20 8 12 2Z" fill="currentColor" />
                         <path d="M12 6V26" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.35" />
@@ -162,10 +188,11 @@
 
                     <div class="hero-divider"></div>
 
-                    <p class="hero-description">
-                        Quando o comportamento ou as emoções do seu filho começam a preocupar,você precisa de direção…
-                        <br><br>
+                    <p class="hero-lead">
+                        Quando o comportamento ou as emoções do seu filho começam a preocupar, você precisa de direção…
+                    </p>
 
+                    <p class="hero-description">
                         Olá, este é um espaço especializado em Psicologia Infanto-Juvenil, com atuação em dificuldades
                         emocionais, comportamentais e de desenvolvimento. Atendimentos a crianças, adolescentes, jovens
                         adultos e famílias.
@@ -174,16 +201,18 @@
                     </p>
 
                     <div class="hero-actions">
-                        <a href="#contato" class="button button-primary">
-                            Entrar em Contato
+                        <a href="#sobre" class="button button-primary">
+                            Saiba Mais
                             <svg class="button-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                                 <path d="M3.33 8h9.34M8.67 3.33 13.33 8l-4.66 4.67" stroke="currentColor"
                                     stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                             </svg>
                         </a>
 
-                        <a href="#sobre" class="button button-link">
-                            Saiba mais sobre 
+                        <a href="https://wa.me/5519992935506?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20triagem%20cl%C3%ADnica."
+                            data-umami-event="agendamento" data-umami-event-canal="whatsapp" data-umami-event-origem="hero" data-umami-event-servico="triagem"
+                            target="_blank" rel="noopener" class="button button-link">
+                            Agendar Triagem
                             <svg class="button-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                                 <path d="M3.33 8h9.34M8.67 3.33 13.33 8l-4.66 4.67" stroke="currentColor"
                                     stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -192,6 +221,9 @@
                     </div>
                 </div>
 
+                <!-- A foto placeholder já traz moldura em blob, borda verde-oliva e folhas
+                     decorativas embutidas na própria imagem; ver observação sobre isso
+                     na resposta ao usuário para o refactor futuro com foto sem moldura. -->
                 <div class="hero-visual">
                     <div class="photo-wrapper">
                         <img src="assets/images/home_psicologa.png" alt="Retrato de Liliane Santos, psicóloga"
@@ -201,6 +233,8 @@
 
             </div>
 
+            <!-- Onda de transição — conecta o fundo do Hero ao fundo da
+                 próxima seção, própria camada, não faz parte do conteúdo -->
             <div class="hero-wave" aria-hidden="true">
                 <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
                     <path class="hero-wave-path" d="M0,25 C480,25 960,110 1440,110 L1440,120 L0,120 Z" />
@@ -208,8 +242,14 @@
             </div>
         </section>
 
+        <!-- ===================================================== -->
+        <!-- AGENDAR TRIAGEM -->
+        <!-- ===================================================== -->
+
         <section class="screening" id="agendar-triagem">
 
+            <!-- Coluna visual — fora do .container para poder sangrar até
+                 a borda direita da tela a partir do desktop -->
             <div class="screening-visual">
                 <div class="photo-wrapper">
                     <img src="assets/images/decoracao_sofa.png" alt="" class="photo">
@@ -223,7 +263,7 @@
 
                     <h2 class="screening-title">
                         O primeiro passo para
-                        <span class="text-accent">compreender o que está acontecendo</span>
+                        <span class="text-accent">compreender o que está acontecendo…</span>
                     </h2>
 
                     <div class="screening-divider"></div>
@@ -241,7 +281,35 @@
                         que ainda não estão claras.
                     </p>
 
+                    <ul class="screening-indications">
+                        <li class="screening-indication">
+                            <strong class="screening-indication-title">Alterações de comportamento:</strong>
+                            birras, irritação, choro e explosões
+                        </li>
+
+                        <li class="screening-indication">
+                            <strong class="screening-indication-title">Desregulação emocional:</strong>
+                            agressividade e baixa tolerância a frustrações
+                        </li>
+
+                        <li class="screening-indication">
+                            <strong class="screening-indication-title">Socialização:</strong>
+                            ansiedade, medos, insegurança e depressão
+                        </li>
+
+                        <li class="screening-indication">
+                            <strong class="screening-indication-title">Crises e traumas:</strong>
+                            luto, separação, adoção e vivências traumáticas
+                        </li>
+
+                        <li class="screening-indication">
+                            <strong class="screening-indication-title">Desafios escolares:</strong>
+                            dificuldades de aprendizado e adaptação
+                        </li>
+                    </ul>
+
                     <a href="https://wa.me/5519992935506?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20triagem%20cl%C3%ADnica."
+                        data-umami-event="agendamento" data-umami-event-canal="whatsapp" data-umami-event-origem="triagem" data-umami-event-servico="triagem"
                         target="_blank" rel="noopener" class="button button-primary">
                         Agendar Triagem
                         <svg class="button-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -253,6 +321,8 @@
 
             </div>
 
+            <!-- Onda de transição — conecta o fundo desta seção ao fundo
+                 das Especialidades, própria camada, não faz parte do conteúdo -->
             <div class="screening-wave" aria-hidden="true">
                 <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
                     <path class="screening-wave-path" d="M0,110 C480,110 960,25 1440,25 L1440,120 L0,120 Z" />
@@ -260,8 +330,14 @@
             </div>
         </section>
 
+        <!-- ===================================================== -->
+        <!-- ESPECIALIDADES -->
+        <!-- ===================================================== -->
+
         <section class="specialties" id="especialidades">
 
+            <!-- Decorações — camadas independentes do conteúdo:
+                 cluster de folhas (topo direito) → linha ondulada bicolor (base esquerda) -->
             <div class="specialties-decorations" aria-hidden="true">
                 <img src="assets/images/flor_decoracao.png" alt="" class="specialties-decoration-branch">
 
@@ -374,8 +450,9 @@
                             </p>
 
                             <a href="https://wa.me/5519992935506?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20sess%C3%A3o%20de%20Psicoterapia%20Infantojuvenil."
+                                data-umami-event="agendamento" data-umami-event-canal="whatsapp" data-umami-event-origem="especialidades" data-umami-event-servico="psicoterapia-infantojuvenil"
                                 target="_blank" rel="noopener" class="button button-outline">
-                                Marcar Sessão
+                                Agendar Sessão
                                 <svg class="button-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                                     <path d="M3.33 8h9.34M8.67 3.33 13.33 8l-4.66 4.67" stroke="currentColor"
                                         stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -410,8 +487,9 @@
                             </p>
 
                             <a href="https://wa.me/5519992935506?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20sess%C3%A3o%20de%20Orienta%C3%A7%C3%A3o%20Parental."
+                                data-umami-event="agendamento" data-umami-event-canal="whatsapp" data-umami-event-origem="especialidades" data-umami-event-servico="orientacao-parental"
                                 target="_blank" rel="noopener" class="button button-outline">
-                                Marcar Sessão
+                                Agendar Sessão
                                 <svg class="button-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                                     <path d="M3.33 8h9.34M8.67 3.33 13.33 8l-4.66 4.67" stroke="currentColor"
                                         stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -437,21 +515,35 @@
                             </h3>
 
                             <p class="specialty-description">
-                                Processo clínico-científico aprofundado,
-                                indicado quando há dúvidas sobre o
-                                desenvolvimento ou dificuldades emocionais,
-                                comportamentais e de aprendizagem. Mais do que
-                                identificar sintomas, busca compreender o
-                                perfil global do paciente — funções
-                                preservadas, prejuízos e potenciais — de forma
-                                integrada, indo além do diagnóstico para
-                                estruturar, com segurança, o melhor
-                                direcionamento do caso.
+                                A avaliação neuropsicológica é um processo
+                                clínico-científico aprofundado, indicado quando
+                                há dúvidas sobre o desenvolvimento, dificuldades
+                                emocionais, comportamentais ou de aprendizagem.
+                            </p>
+
+                            <p class="specialty-description">
+                                Mais do que identificar sintomas, o objetivo é
+                                compreender o perfil global do paciente,
+                                identificando funções preservadas, possíveis
+                                prejuízos e potenciais do desenvolvimento, com
+                                relevância no perfil de funcionamento de forma
+                                integrada do paciente.
+                            </p>
+
+                            <p class="specialty-description">
+                                A avaliação permite um olhar que vai além da
+                                confirmação ou exclusão de diagnóstico,
+                                possibilitando uma compreensão integral do
+                                paciente, permitindo compreender o
+                                funcionamento cognitivo e emocional, assim
+                                estruturando, organizando e definindo com
+                                segurança, o melhor direcionamento do caso.
                             </p>
 
                             <a href="https://wa.me/5519992935506?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20Avalia%C3%A7%C3%A3o%20Neuropsicol%C3%B3gica."
+                                data-umami-event="agendamento" data-umami-event-canal="whatsapp" data-umami-event-origem="especialidades" data-umami-event-servico="avaliacao-neuropsicologica"
                                 target="_blank" rel="noopener" class="button button-outline">
-                                Marcar Sessão
+                                Agendar Sessão
                                 <svg class="button-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                                     <path d="M3.33 8h9.34M8.67 3.33 13.33 8l-4.66 4.67" stroke="currentColor"
                                         stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -485,8 +577,9 @@
                             </p>
 
                             <a href="https://wa.me/5519992935506?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20sess%C3%A3o%20de%20Interven%C3%A7%C3%A3o%20Precoce."
+                                data-umami-event="agendamento" data-umami-event-canal="whatsapp" data-umami-event-origem="especialidades" data-umami-event-servico="intervencao-precoce"
                                 target="_blank" rel="noopener" class="button button-outline">
-                                Marcar Sessão
+                                Agendar Sessão
                                 <svg class="button-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                                     <path d="M3.33 8h9.34M8.67 3.33 13.33 8l-4.66 4.67" stroke="currentColor"
                                         stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -505,6 +598,8 @@
                 </ul>
             </div>
 
+            <!-- Onda de transição — conecta o fundo desta seção ao fundo
+                 da seção Sobre, própria camada, não faz parte do conteúdo -->
             <div class="specialties-wave" aria-hidden="true">
                 <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
                     <path class="specialties-wave-path" d="M0,110 C480,110 960,25 1440,25 L1440,120 L0,120 Z" />
@@ -512,8 +607,14 @@
             </div>
         </section>
 
+        <!-- ===================================================== -->
+        <!-- SOBRE -->
+        <!-- ===================================================== -->
+
         <section class="about" id="sobre">
 
+            <!-- Decorações — camadas independentes do conteúdo:
+                 blobs orgânicos sobrepostos + linha ondulada, canto inferior esquerdo -->
             <div class="about-decorations" aria-hidden="true">
                 <svg class="about-decoration-hills" viewBox="0 0 320 220" fill="none">
                     <path class="about-decoration-hill-olive"
@@ -535,30 +636,35 @@
                 </div>
 
                 <div class="about-header">
-                    <span class="about-label">Sobre</span>
+                    <span class="about-label">Direção Clínica e Fundadora</span>
 
                     <h2 class="about-title">
                         Um acompanhamento acolhedor voltado ao desenvolvimento
-                        emocional de <span class="text-accent">crianças, adolescentes e famílias</span>
+                        emocional de <span class="text-accent">crianças, jovens e famílias</span>
                     </h2>
 
                     <div class="about-divider"></div>
                 </div>
 
                 <div class="about-body">
-                    <p class="about-description">
-                        Olá, sou <strong>Liliane Santos Oliveira</strong>,
-                        Psicóloga Clínica (CRP 06/187311), com atuação voltada
-                        ao atendimento infantojuvenil e orientação parental.
-                    </p>
+                    <!-- Identidade — nome + registro agrupados, com espaçamento
+                         próprio (mais justo que o gap do .about-body) -->
+                    <div class="about-identity">
+                        <h3 class="about-name">Liliane Santos</h3>
+                        <p class="about-register">CRP 06/187311</p>
+                    </div>
 
                     <p class="about-description">
-                        Minha trajetória é consolidada no atendimento à
-                        infância e à juventude, o que me tornou referência em
-                        clínica infantojuvenil — sempre unindo ciência e
-                        sensibilidade na condução de casos que envolvem
-                        desafios emocionais, comportamentais e do
-                        desenvolvimento.
+                        Os atendimentos clínicos são integralmente coordenados
+                        por Liliane Santos, psicóloga especializando em
+                        neuropsicologia e orientadora parental. Com uma
+                        trajetória consolidada no atendimento à infância e à
+                        juventude, dedica-se à clínica infantojuvenil. Sua
+                        atuação é pautada pelo rigor técnico e pela atenção
+                        individualizada no manejo de casos complexos que
+                        envolvem desafios emocionais,
+                        comportamentais e do desenvolvimento, unindo ciência e
+                        sensibilidade no cuidado.
                     </p>
 
                     <ul class="about-cards">
@@ -619,12 +725,19 @@
 
             </div>
 
+            <!-- Onda de transição — conecta o fundo do Sobre ao fundo da
+                 seção de Perguntas Frequentes, própria camada, não faz
+                 parte do conteúdo. Crista à esquerda, vale à direita. -->
             <div class="about-wave" aria-hidden="true">
                 <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
                     <path class="about-wave-path" d="M0,25 C480,25 960,110 1440,110 L1440,120 L0,120 Z" />
                 </svg>
             </div>
         </section>
+
+        <!-- ===================================================== -->
+        <!-- PERGUNTAS FREQUENTES -->
+        <!-- ===================================================== -->
 
         <section class="faq" id="perguntas-frequentes">
 
@@ -646,6 +759,10 @@
                         dúvidas mais frequentes sobre o processo.
                     </p>
 
+                    <!-- Decoração — círculo pêssego + linhas onduladas.
+                         Ancorada aqui (não na seção) de propósito: presa a
+                         .faq-header, que tem altura fixa, ela não se move
+                         quando um item do acordeão abre e a lista cresce. -->
                     <div class="faq-decorations" aria-hidden="true">
                         <div class="faq-decoration-blob"></div>
 
@@ -881,12 +998,25 @@
                 </ul>
             </div>
 
+            <!-- Onda de transição — conecta o fundo da FAQ ao fundo da
+                 seção de Depoimentos, própria camada, não faz parte do
+                 conteúdo -->
             <div class="faq-wave" aria-hidden="true">
                 <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
                     <path class="faq-wave-path" d="M0,25 C480,25 960,110 1440,110 L1440,120 L0,120 Z" />
                 </svg>
             </div>
         </section>
+
+        <!-- ===================================================== -->
+        <!-- DEPOIMENTOS -->
+        <!-- ===================================================== -->
+
+        <!-- Texto, nomes e avaliações são reais (depoimentos do Google).
+             Avatares seguem como placeholder até fotos reais chegarem. O
+             espaço em branco visto na referência abaixo do carrossel é
+             só um artefato da imagem exportada — aqui a seção flui
+             direto para Localização, sem respiro extra reservado. -->
 
         <section class="testimonials" id="depoimentos">
 
@@ -1534,12 +1664,23 @@
                 </div>
             </div>
 
+            <!-- Onda de transição — conecta o fundo dos Depoimentos ao
+                 fundo da seção de Localização, própria camada, não faz
+                 parte do conteúdo -->
             <div class="testimonials-wave" aria-hidden="true">
                 <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
                     <path class="testimonials-wave-path" d="M0,25 C480,25 960,110 1440,110 L1440,120 L0,120 Z" />
                 </svg>
             </div>
         </section>
+
+        <!-- ===================================================== -->
+        <!-- LOCALIZAÇÃO -->
+        <!-- ===================================================== -->
+
+        <!-- Endereço e horário abaixo já são texto real (vieram prontos
+             na referência do usuário). Descrição, fotos da sala e mapa
+             continuam placeholder até o conteúdo final chegar. -->
 
         <section class="location" id="localizacao">
 
@@ -1572,6 +1713,7 @@
                     </p>
                 </div>
 
+                <!-- Mapa continua placeholder até a integração chegar -->
                 <div class="location-visual">
                     <div class="location-photos">
                         <div class="location-photo">
@@ -1630,6 +1772,7 @@
                 </ul>
 
                 <a href="https://wa.me/5519992935506?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta."
+                    data-umami-event="agendamento" data-umami-event-canal="whatsapp" data-umami-event-origem="localizacao" data-umami-event-servico="consulta"
                     target="_blank" rel="noopener" class="button button-primary location-cta">
                     <svg class="button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" stroke="currentColor"
@@ -1642,12 +1785,19 @@
                 </a>
             </div>
 
+            <!-- Onda de transição — conecta o fundo da Localização ao
+                 fundo do Contato, própria camada, não faz parte do
+                 conteúdo -->
             <div class="location-wave" aria-hidden="true">
                 <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
                     <path class="location-wave-path" d="M0,110 C480,110 960,25 1440,25 L1440,120 L0,120 Z" />
                 </svg>
             </div>
         </section>
+
+        <!-- ===================================================== -->
+        <!-- CONTATO -->
+        <!-- ===================================================== -->
 
         <section class="contact" id="contato">
             <div class="container contact-container">
@@ -1687,6 +1837,7 @@
 
                         <span class="contact-method-label">Whatsapp</span>
                         <a href="https://wa.me/5519992935506?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta."
+                            data-umami-event="agendamento" data-umami-event-canal="whatsapp" data-umami-event-origem="contato-lista" data-umami-event-servico="consulta"
                             target="_blank" rel="noopener" class="contact-method-value">(19) 99293-5506</a>
                         <span class="contact-method-hint">Ligue ou envie mensagem</span>
                     </li>
@@ -1703,6 +1854,7 @@
 
                         <span class="contact-method-label">Email</span>
                         <a href="mailto:ampliipsicologia@gmail.com?subject=Agendamento%20de%20Consulta&amp;body=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta."
+                            data-umami-event="agendamento" data-umami-event-canal="email" data-umami-event-origem="contato-lista" data-umami-event-servico="consulta"
                             class="contact-method-value">ampliipsicologia@gmail.com</a>
                     </li>
 
@@ -1723,6 +1875,7 @@
                 </ul>
 
                 <a href="https://wa.me/5519992935506?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta."
+                    data-umami-event="agendamento" data-umami-event-canal="whatsapp" data-umami-event-origem="contato" data-umami-event-servico="consulta"
                     target="_blank" rel="noopener" class="button button-primary contact-cta">
                     <svg class="button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <rect x="3.5" y="5.5" width="17" height="15" rx="2.5" stroke="currentColor"
@@ -1734,6 +1887,8 @@
                 </a>
             </div>
 
+            <!-- Onda de transição — conecta o fundo do Contato ao fundo
+                 do Footer, própria camada, não faz parte do conteúdo -->
             <div class="contact-wave" aria-hidden="true">
                 <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
                     <path class="contact-wave-path" d="M0,25 C480,25 960,110 1440,110 L1440,120 L0,120 Z" />
@@ -1741,6 +1896,10 @@
             </div>
         </section>
     </main>
+
+    <!-- ===================================================== -->
+    <!-- FOOTER -->
+    <!-- ===================================================== -->
 
     <footer class="footer">
         <div class="container">
@@ -1768,6 +1927,7 @@
                         </a>
 
                         <a href="https://wa.me/5519992935506?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta."
+                            data-umami-event="agendamento" data-umami-event-canal="whatsapp" data-umami-event-origem="rodape-social" data-umami-event-servico="consulta"
                             target="_blank" rel="noopener" class="footer-social-link" aria-label="WhatsApp">
                             <svg viewBox="0 0 24 24" fill="none">
                                 <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" stroke="currentColor"
@@ -1779,6 +1939,7 @@
                         </a>
 
                         <a href="mailto:ampliipsicologia@gmail.com?subject=Agendamento%20de%20Consulta&amp;body=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta."
+                            data-umami-event="agendamento" data-umami-event-canal="email" data-umami-event-origem="rodape-social" data-umami-event-servico="consulta"
                             class="footer-social-link" aria-label="E-mail">
                             <svg viewBox="0 0 24 24" fill="none">
                                 <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor"
@@ -1811,8 +1972,10 @@
 
                         <ul class="footer-links-list">
                             <li><a href="https://wa.me/5519992935506?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta."
+                                    data-umami-event="agendamento" data-umami-event-canal="whatsapp" data-umami-event-origem="rodape-contato" data-umami-event-servico="consulta"
                                     target="_blank" rel="noopener" class="footer-link">(19) 99293-5506</a></li>
                             <li><a href="mailto:ampliipsicologia@gmail.com?subject=Agendamento%20de%20Consulta&amp;body=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta."
+                                    data-umami-event="agendamento" data-umami-event-canal="email" data-umami-event-origem="rodape-contato" data-umami-event-servico="consulta"
                                     class="footer-link">ampliipsicologia@gmail.com</a></li>
                             <li><a href="https://instagram.com/psi.oliveira" target="_blank" rel="noopener"
                                     class="footer-link">Instagram.com/psi.oliveira</a></li>

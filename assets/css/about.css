@@ -4,7 +4,8 @@
 
 .about {
     position: relative;
-    overflow: hidden;
+    overflow: hidden; /* fallback para navegadores sem suporte a clip */
+    overflow: clip; /* recorta como hidden, mas não cria área rolável */
     background-color: var(--color-bg-alt);
     padding-block: var(--space-8);
 }
@@ -111,15 +112,36 @@
     text-align: center;
 }
 
+/* Identidade — nome em caixa alta (via CSS, o HTML mantém a grafia
+   normal para leitores de tela) + registro profissional logo abaixo */
+
+.about-identity {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.about-name {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: var(--color-text);
+}
+
+.about-register {
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    letter-spacing: 0.03em;
+    color: var(--color-accent);
+}
+
 .about-description {
     font-family: var(--font-body);
     max-width: 34rem;
     color: var(--color-text-light);
-}
-
-.about-description strong {
-    color: var(--color-text);
-    font-weight: 700;
 }
 
 /* Cards — empilhados no mobile, linha de 3 no desktop */

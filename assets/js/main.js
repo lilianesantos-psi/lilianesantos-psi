@@ -73,12 +73,29 @@ const moveIndicatorTo = (link) => {
     navigationIndicator.style.transform = `translateX(${linkRect.left - listRect.left}px)`;
 };
 
+/* Seções sem link no menu (Triagem, FAQ, Depoimentos, Localização):
+   nenhum link fica ativo e o indicador recolhe (largura 0) — em vez de
+   continuar marcando a última seção com link, o que indicaria o lugar
+   errado da página. */
+
+const hideIndicator = () => {
+    if (navigationIndicator) navigationIndicator.style.width = '0px';
+};
+
 const setActiveLink = (targetId) => {
+    let activeLink = null;
+
     navigationLinks.forEach((link) => {
         const isActive = link.getAttribute('href') === `#${targetId}`;
         link.classList.toggle('is-active', isActive);
-        if (isActive) moveIndicatorTo(link);
+        if (isActive) activeLink = link;
     });
+
+    if (activeLink) {
+        moveIndicatorTo(activeLink);
+    } else {
+        hideIndicator();
+    }
 };
 
 const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - ((-2 * t + 2) ** 3) / 2);
@@ -165,11 +182,11 @@ specialtiesShortcutLinks.forEach((link) => {
     });
 });
 
-/* Também atualiza o link ativo pela posição de rolagem, não só pelo clique */
+/* Também atualiza o link ativo pela posição de rolagem, não só pelo clique.
+   Observa TODAS as seções (não só as que têm link no menu) para saber
+   quando o usuário saiu de uma seção com link — ver setActiveLink. */
 
-const observedSections = navigationLinks
-    .map((link) => document.getElementById(link.getAttribute('href').slice(1)))
-    .filter(Boolean);
+const observedSections = Array.from(document.querySelectorAll('main section[id]'));
 
 if (observedSections.length && navigationIndicator && 'IntersectionObserver' in window) {
     const sectionObserver = new IntersectionObserver((entries) => {
@@ -218,6 +235,22 @@ const openFaqItem = (item) => {
     if (answer && answerInner) answer.style.maxHeight = `${answerInner.scrollHeight}px`;
 };
 
+/* Analytics (Umami): registra só a ABERTURA de uma pergunta — por isso
+   via JS e não pelo atributo data-umami-event no HTML, que contaria
+   também o clique de fechar. O texto da pergunta vai como propriedade
+   para o painel mostrar quais dúvidas são mais consultadas. A checagem
+   de window.umami evita erro se o script de analytics não carregar
+   (bloqueador de anúncios, rede lenta). */
+
+const trackFaqOpen = (button) => {
+    if (typeof window.umami?.track !== 'function') return;
+
+    const questionText = button.querySelector('.faq-question-text');
+    const question = (questionText ? questionText.textContent : '').replace(/\s+/g, ' ').trim();
+
+    window.umami.track('faq-abertura', { pergunta: question });
+};
+
 faqItems.forEach((item) => {
     const button = item.querySelector('.faq-question');
     if (!button) return;
@@ -227,7 +260,10 @@ faqItems.forEach((item) => {
 
         faqItems.forEach(closeFaqItem);
 
-        if (!isOpen) openFaqItem(item);
+        if (!isOpen) {
+            openFaqItem(item);
+            trackFaqOpen(button);
+        }
     });
 });
 

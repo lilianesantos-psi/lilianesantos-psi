@@ -4,7 +4,8 @@
 
 .specialties {
     position: relative;
-    overflow: hidden;
+    overflow: hidden; /* fallback para navegadores sem suporte a clip */
+    overflow: clip; /* recorta como hidden, mas não cria área rolável */
     background-color: var(--color-bg);
     padding-block: var(--space-8);
 }
@@ -151,12 +152,15 @@
     color: var(--color-text);
 }
 
-/* Lista de especialidades — 4 itens do mesmo tipo, alternância feita em CSS */
+/* Lista de especialidades — 4 itens do mesmo tipo, alternância feita em CSS.
+   margin-top soma-se ao gap do container: afasta a lista dos atalhos sem
+   alterar o espaço entre cabeçalho e atalhos. */
 
 .specialties-list {
     display: flex;
     flex-direction: column;
     gap: var(--space-6);
+    margin-top: var(--space-4);
 }
 
 .specialty-item {
@@ -264,6 +268,7 @@
 
     .specialties-list {
         gap: var(--space-7);
+        margin-top: var(--space-6);
     }
 
     .specialty-item {

@@ -4,7 +4,8 @@
 
 .faq {
     position: relative;
-    overflow: hidden;
+    overflow: hidden; /* fallback para navegadores sem suporte a clip */
+    overflow: clip; /* recorta como hidden, mas não cria área rolável */
     background-color: var(--color-bg);
     padding-block: var(--space-8);
 }
