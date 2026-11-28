@@ -13,8 +13,17 @@
     padding: 0;
 }
 
+/* Trava de rolagem horizontal da página inteira — rede de segurança
+   global: nada que vaze da largura da tela (decoração, texto longo com
+   fonte do celular ampliada, conteúdo futuro) pode gerar rolagem lateral.
+   No html o overflow é propagado para a viewport (hidden como fallback,
+   clip onde há suporte). No body só clip: hidden transformaria o body em
+   container de rolagem e quebraria o position: sticky do header. */
+
 html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 body {
@@ -24,6 +33,10 @@ body {
     background-color: var(--color-bg);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    /* Palavras sem ponto de quebra (e-mail, URL) quebram em vez de
+       empurrar a largura da página — só atua quando não cabem */
+    overflow-wrap: break-word;
 }
 
 img {

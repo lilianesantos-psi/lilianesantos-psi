@@ -10,10 +10,20 @@
     font-size: 0.9375rem;
     font-weight: 600;
     border-radius: var(--radius-md);
-    white-space: nowrap;
+    /* Mobile: nunca mais largo que o espaço disponível — com a fonte do
+       celular ampliada o rótulo quebra em 2 linhas em vez de vazar da
+       tela. O nowrap volta no desktop, onde sempre há largura sobrando. */
+    max-width: 100%;
+    text-align: center;
     transition: background-color var(--transition-fast),
         color var(--transition-fast),
         transform var(--transition-fast);
+}
+
+@media (min-width: 992px) {
+    .button {
+        white-space: nowrap;
+    }
 }
 
 .button:hover {
